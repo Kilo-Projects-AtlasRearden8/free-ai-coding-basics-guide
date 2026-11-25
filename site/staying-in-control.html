@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staying in Control — Free AI Coding Basics Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrapper">
+    <div>
+      <a class="brand" href="index.html">Free AI Coding Basics<span>Guide</span></a>
+      <div class="tagline">A beginner-friendly manual for coding with free AI. Produced by Asdale Dynamics, LLC.</div>
+    </div>
+    <nav>
+      <a href="index.html">Getting started</a>
+      <a href="free-editors.html">Free editors</a>
+      <a href="ai-assistants.html">AI assistants</a>
+      <a href="prompts.html">Prompts</a>
+      <a href="staying-in-control.html">Staying in control</a>
+      <a href="cheat-sheet.html">Cheat sheet <span class="print-badge">printable</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrapper">
+    <h1>Staying in control</h1>
+    <p>AI coding assistants are helpful, but they are not perfect. They can write code that looks right but has bugs, security issues, or behavior you did not ask for. This chapter shows how to stay in control of your code.</p>
+
+    <h2>1. Read the code before you run it</h2>
+    <p>Never run code from an AI assistant without reading it first. Ask yourself:</p>
+    <ul>
+      <li>What does this program do, step by step?</li>
+      <li>Does it read or write files I do not want it to touch?</li>
+      <li>Does it connect to the internet?</li>
+      <li>Do I understand every line?</li>
+    </ul>
+    <p>If something is unclear, paste the code back to the assistant and ask: "Explain this line by line."</p>
+
+    <h2>2. Test in a safe folder</h2>
+    <p>Keep your experiments in a dedicated folder (like <code>my-first-ai-code</code>) away from important documents. AI-generated code should be treated as a draft until you have tested it yourself.</p>
+
+    <h2>3. Use version control (Git)</h2>
+    <p>Git saves snapshots of your work so you can undo mistakes. It is free and built into most editors.</p>
+    <p><strong>Quick start:</strong></p>
+    <ol>
+      <li>In your editor, open the terminal.</li>
+      <li>Run these commands inside your project folder:</li>
+    </ol>
+    <pre>git init
+git add .
+git commit -m "start my project"</pre>
+    <ol start="3">
+      <li>Before asking the AI to make big changes, commit again:</li>
+    </ol>
+    <pre>git add .
+git commit -m "before AI changes"</pre>
+    <ol start="4">
+      <li>If the AI breaks something, undo it:</li>
+    </ol>
+    <pre>git checkout -- .</pre>
+    <p>Git is covered more fully in the Asdale Dynamics GitHub guide. For now, just know that committing before big AI changes gives you an undo button.</p>
+
+    <h2>4. Review every AI change</h2>
+    <p>When an assistant suggests changes:</p>
+    <ul>
+      <li>Look at what it added, changed, and deleted.</li>
+      <li>Run the program to confirm it still works.</li>
+      <li>If you do not like a change, reject it or undo it with Git.</li>
+    </ul>
+    <p>You are the editor. The AI is the assistant.</p>
+
+    <h2>5. Keep backups</h2>
+    <p>Copy your project folder to a USB drive or another location once in a while. Git is great for tracking changes, but a separate copy protects you against computer failure.</p>
+
+    <h2>6. Know the limits</h2>
+    <ul>
+      <li>AI can hallucinate (invent functions or libraries that do not exist). If a program does not run, check that the tools it uses are real.</li>
+      <li>AI does not know your computer or your files unless you show them.</li>
+      <li>AI is not a substitute for learning. Read the explanations it gives you.</li>
+    </ul>
+
+    <h2>Quick safety checklist</h2>
+    <p>Before you run AI-generated code:</p>
+    <ul class="checklist">
+      <li>I read the code and understand what it does</li>
+      <li>It does not touch files or folders I want to protect</li>
+      <li>I committed my work in Git first (so I can undo)</li>
+      <li>I tested it and it does what I expect</li>
+      <li>I did not paste passwords, API keys, or personal data into the assistant</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrapper">
+    <p><strong>Produced by Asdale Dynamics, LLC</strong> — beginner-friendly AI education, books, and guides.</p>
+    <p>Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+    <p>More at <a href="https://dylanasdale.github.io">dylanasdale.github.io</a></p>
+  </div>
+</footer>
+</body>
+</html>
