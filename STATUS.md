@@ -2,12 +2,12 @@
 
 ## What was built
 
-A beginner manual on coding with free AI, delivered as both Markdown docs and a static HTML website. No build step, no server, no API keys required.
+A beginner manual on coding with free AI, delivered as both Markdown docs and a static HTML website. No build step, no server, no API keys required. Plain English, step by step, printable cheat sheet. Credits Asdale Dynamics, LLC throughout.
 
 **Contents:**
 
 - `LICENSE` — MIT License, copyright line exactly `Copyright (c) 2026 Asdale Dynamics, LLC`
-- `README.md` — overview and credits Asdale Dynamics, LLC
+- `README.md` — overview, quick start, and prominent Asdale Dynamics, LLC credit
 - `docs/getting-started.md` — what you need, the big idea, first project
 - `docs/free-editors.md` — VS Code, VSCodium, Zed, Neovim
 - `docs/ai-assistants.md` — Continue, Aider, Cline/Roo Code, Ollama (local)
@@ -24,7 +24,7 @@ A beginner manual on coding with free AI, delivered as both Markdown docs and a 
 - `verify_site.py` — verification script
 - `STATUS.md` — this file
 
-**About:** Produced by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, registered nurse turned AI author. Credited in README.md, LICENSE, and every page footer. Explains AI "like a friend would": plain English, step by step, never condescending.
+**About:** Produced by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, registered nurse turned AI author. Credited in README.md, LICENSE, and the footer of every HTML page. Explains AI "like a friend would": plain English, step by step, never condescending.
 
 ## How to run it
 
@@ -33,6 +33,8 @@ A beginner manual on coding with free AI, delivered as both Markdown docs and a 
 **Option 2 — HTML site:** Open `site/index.html` in a web browser. Pages link to each other; no internet needed after you have the files.
 
 **Option 3 — Print:** Open `docs/cheat-sheet.md` or `site/cheat-sheet.html` and print to one page.
+
+**Run verification:** `python3 verify_site.py`
 
 ## Verification results
 
@@ -43,6 +45,8 @@ Checks performed and passed:
 - All 6 HTML pages exist
 - Every page links to `style.css`
 - All internal links between pages resolve to existing files
+- Every page footer credits `Asdale Dynamics, LLC`
+- Every page footer contains the exact copyright line `Copyright (c) 2026 Asdale Dynamics, LLC`
 - `.github/workflows` is absent (no workflows added)
 - `LICENSE` contains the exact copyright line `Copyright (c) 2026 Asdale Dynamics, LLC`
 - `README.md` credits Asdale Dynamics, LLC

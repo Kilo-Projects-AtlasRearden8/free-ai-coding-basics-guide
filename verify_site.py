@@ -4,9 +4,11 @@ Checks:
 - All expected HTML pages exist
 - Every HTML page links to style.css
 - All internal links between site pages resolve to existing files
+- Every page footer credits Asdale Dynamics, LLC and the copyright line
 - No .github/workflows directory present
 - LICENSE contains the exact required copyright line
 - README credits Asdale Dynamics, LLC
+- Docs markdown files exist
 - No obvious secrets/API-key placeholders in docs or site
 """
 
@@ -25,6 +27,15 @@ PAGES = [
     "prompts.html",
     "staying-in-control.html",
     "cheat-sheet.html",
+]
+
+DOCS_FILES = [
+    "getting-started.md",
+    "free-editors.md",
+    "ai-assistants.md",
+    "prompts.md",
+    "staying-in-control.md",
+    "cheat-sheet.md",
 ]
 
 errors = []
@@ -46,33 +57,39 @@ for page in PAGES:
     check('href="style.css"' in html, f"{page} does not link to style.css")
 
 # 3. Internal links resolve
-page_names = {p.removesuffix(".html") for p in PAGES}
 for page in PAGES:
     html = (SITE / page).read_text(encoding="utf-8")
     for href in re.findall(r'href="([^"]+\.html)"', html):
-        target = ROOT / "site" / href
+        target = SITE / href
         check(target.is_file(), f"{page}: broken link to {href}")
 
-# 4. No .github/workflows
+# 4. Every page footer credits Asdale Dynamics, LLC and the copyright line
+for page in PAGES:
+    html = (SITE / page).read_text(encoding="utf-8")
+    check("Asdale Dynamics, LLC" in html,
+          f"{page} footer does not credit Asdale Dynamics, LLC")
+    check("Copyright (c) 2026 Asdale Dynamics, LLC" in html,
+          f"{page} footer missing exact copyright line")
+
+# 5. No .github/workflows
 check(not (ROOT / ".github" / "workflows").exists(), ".github/workflows must not exist")
 
-# 5. LICENSE exact copyright line
+# 6. LICENSE exact copyright line
 license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
 check(
     "Copyright (c) 2026 Asdale Dynamics, LLC" in license_text,
     "LICENSE missing exact copyright line",
 )
 
-# 6. README credits Asdale Dynamics, LLC
+# 7. README credits Asdale Dynamics, LLC
 readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
 check("Asdale Dynamics, LLC" in readme_text, "README does not credit Asdale Dynamics, LLC")
 
-# 7. Docs markdown files exist
-for doc in ["getting-started.md", "free-editors.md", "ai-assistants.md",
-            "prompts.md", "staying-in-control.md", "cheat-sheet.md"]:
+# 8. Docs markdown files exist
+for doc in DOCS_FILES:
     check((DOCS / doc).is_file(), f"Missing docs file: {doc}")
 
-# 8. No secrets / API key placeholders in docs or site
+# 9. No secrets / API key placeholders in docs or site
 secret_patterns = [r"sk-[A-Za-z0-9]{20,}", r"API_KEY\s*=\s*", r"secret\s*=\s*['\"]"]
 for path in list(ROOT.glob("docs/*.md")) + list(SITE.glob("*.html")) + [ROOT / "README.md"]:
     text = path.read_text(encoding="utf-8")
@@ -89,9 +106,12 @@ if errors:
 print("VERIFICATION PASSED")
 print(f"  Pages checked: {len(PAGES)}")
 print(f"  Internal links: all resolve")
+print(f"  Page footer credits (Asdale Dynamics, LLC): present on all pages")
+print(f"  Page footer copyright line: exact match on all pages")
 print(f"  LICENSE copyright line: exact match")
 print(f"  README credits Asdale Dynamics, LLC: yes")
 print(f"  .github/workflows: absent")
+print(f"  Docs markdown files: all {len(DOCS_FILES)} present")
 print(f"  Secrets/API keys: none detected")
 if warnings:
     print("Warnings:")
